@@ -58,8 +58,7 @@ export const TERMS = {
       "**Start Code:** A 4-digit code shown to a Worker in the app that the Employer enters before work begins (Section 9).",
       "**Payment Code:** A code shown to a Worker in the app that the Employer enters to confirm that the Worker has been paid (Section 9).",
       "**Team Leader:** A Worker who applies for a Job Listing on behalf of a group of workers (Section 8).",
-      "**Subscription:** The optional paid plan described in Section 12.",
-      "**Premium Worker:** A Worker who currently has an active Subscription, or access to one granted by us."
+      "**Subscription:** A paid plan for Workers. It is not currently offered (Section 12)."
      ]
     }
    ]
@@ -276,7 +275,7 @@ export const TERMS = {
     },
     {
      "t": "p",
-     "x": "The only paid feature at present is the **optional Worker Subscription** described in Section 12. Employers are not charged a Subscription fee at this time."
+     "x": "There are no paid features at present. A paid Subscription for Workers is not currently offered (Section 12)."
     },
     {
      "t": "p",
@@ -286,67 +285,15 @@ export const TERMS = {
   },
   {
    "n": 12,
-   "title": "Optional Worker Subscription",
+   "title": "Subscription (Not Currently Offered)",
    "blocks": [
     {
      "t": "p",
-     "x": "**12.1 What it is.** The Subscription is an optional paid plan for Workers. Its benefits, as of the date of these Terms, are:"
-    },
-    {
-     "t": "ul",
-     "items": [
-      "Earlier access to new Job Listings (regular and urgent) than Workers without a Subscription.",
-      "Earlier job notifications; urgent-job alerts are sent first to Premium Workers.",
-      "Premium Workers may be shown ahead of other Workers in worker search results and in an Employer's list of applicants, and may be marked with a “Premium” label."
-     ]
+     "x": "Instant Worker does not currently offer any paid Subscription or Premium plan. All Workers see new jobs at the same time, and every feature of the Platform is free to use."
     },
     {
      "t": "p",
-     "x": "Workers without a Subscription can still view and apply for jobs, but may see new jobs after a delay that we set (this delay is set by us and may change). The Subscription does not guarantee that you will receive any job, interview, selection, or any level of income, and does not change any Employer's right to choose any applicant."
-    },
-    {
-     "t": "p",
-     "x": "**12.2 Switch on/off.** We control whether the Subscription system is active. While it is switched off, all Workers receive jobs at the same time and no Subscription charges are made. If we switch it off, {switchOffRule}."
-    },
-    {
-     "t": "p",
-     "x": "**12.3 Plans and price.** Available plans, their billing periods (1, 3, 6 or 12 months), and prices are shown in the app and website before you subscribe. Prices are in Indian Rupees and {gstText} applicable taxes, including GST where applicable. The price that applies to you is the price shown at the time you subscribe."
-    },
-    {
-     "t": "p",
-     "x": "**12.4 Payment.** Subscription payments are processed by our payment partner, Razorpay, and are subject to Razorpay's terms and your bank's or payment provider's rules. We do not receive or store your card, UPI, or bank account details; we keep only the plan, status, dates, and Razorpay reference identifiers needed to manage your Subscription."
-    },
-    {
-     "t": "p",
-     "x": "**12.5 Automatic renewal.** A Subscription renews automatically at the end of each billing period and the plan price is charged to the payment method you authorised, until you cancel. You will receive pre-debit notifications as required by the rules of your bank or payment provider. By subscribing you authorise these recurring charges."
-    },
-    {
-     "t": "p",
-     "x": "**12.6 Cancelling.** You can cancel at any time from the Subscription screen in the app or website. Cancelling stops future renewals. Your benefits continue until the end of the billing period you have already paid for, after which your account returns to the standard (non-Premium) experience."
-    },
-    {
-     "t": "p",
-     "x": "**12.7 Failed payments.** If a renewal payment fails, your Subscription may lapse and your account will return to the standard experience."
-    },
-    {
-     "t": "p",
-     "x": "**12.8 Refunds.** Subscription fees are charged for access during the billing period and are not refundable for the part of the period already used, except where a charge was made in error, was duplicated, or where applicable law requires a refund. Please contact us within {refundDays} days of the charge at {supportEmail}."
-    },
-    {
-     "t": "p",
-     "x": "**12.9 Changes.** We may change plan prices or benefits. Changes will not affect the period you have already paid for. We will give you at least {noticeDays} days' notice before a price increase applies to your renewal, and you may cancel before it takes effect."
-    },
-    {
-     "t": "p",
-     "x": "**12.10 Complimentary access.** We may grant or withdraw free Subscription access at our discretion (for example, for promotions or to resolve a complaint). Complimentary access is not a purchase and carries no refund."
-    },
-    {
-     "t": "p",
-     "x": "**12.11 Misuse.** Sharing an account, buying a Subscription for someone else without their knowledge, using false payment details, or manipulating the Platform to benefit from Premium features may lead to suspension under Section 23, subject to applicable law."
-    },
-    {
-     "t": "p",
-     "x": "**12.12 Consumer rights.** Nothing in this Section limits any right you have under applicable consumer-protection law."
+     "x": "If we introduce a paid plan in the future, we will first update these Terms and the Privacy Policy, show the price, billing period, renewal and cancellation rules clearly before you pay, and obtain any consent that the law requires. No money will be taken from you for a plan before then."
     }
    ]
   },
@@ -404,7 +351,7 @@ export const TERMS = {
    "blocks": [
     {
      "t": "p",
-     "x": "Instant Worker currently does not provide accident insurance, health insurance, medical coverage, or a dedicated accident-compensation benefit through the Platform. A Subscription does not include any insurance or compensation."
+     "x": "Instant Worker currently does not provide accident insurance, health insurance, medical coverage, or a dedicated accident-compensation benefit through the Platform."
     },
     {
      "t": "p",
@@ -487,7 +434,7 @@ export const TERMS = {
     },
     {
      "t": "p",
-     "x": "**Language and voice.** The app can display text in English, Hindi, and Telugu and can read text aloud. Translations and spoken text are automated and may contain errors; they are not a substitute for confirming important details directly."
+     "x": "**Language and voice.** The app can display text in English, Hindi, and Telugu and can read text aloud, and can convert your voice into text when you use voice search. Translations, spoken text, and voice recognition are automated and may contain errors; they are not a substitute for confirming important details directly."
     }
    ]
   },
@@ -537,7 +484,7 @@ export const TERMS = {
    "blocks": [
     {
      "t": "p",
-     "x": "The Platform relies on third-party hosting, database, media storage, messaging (OTP and push notification), payment, mapping, translation, voice, and analytics or technical services. These include, at the date of these Terms, Render, MongoDB Atlas, Cloudinary, MSG91, Expo / Google Firebase Cloud Messaging, Razorpay, Google Maps, and Google (text-to-speech)."
+     "x": "The Platform relies on third-party hosting, database, media storage, messaging (OTP and push notification), mapping, translation, voice, and analytics or technical services. These include, at the date of these Terms, Render, MongoDB Atlas, Cloudinary, MSG91, Expo / Google Firebase Cloud Messaging, Google Maps, and Google (text-to-speech and speech recognition)."
     },
     {
      "t": "p",
@@ -581,7 +528,7 @@ export const TERMS = {
     },
     {
      "t": "p",
-     "x": "Users may stop using the Platform and request account closure through the available account or support process. Closing an account does not by itself cancel a paid Subscription — cancel it first (Section 12.6)."
+     "x": "Users may stop using the Platform and request account closure through the available account or support process."
     }
    ]
   },
@@ -641,7 +588,7 @@ export const TERMS = {
     },
     {
      "t": "p",
-     "x": "Updated Terms will be published with a revised date. Material changes (including changes to Subscription prices or benefits) will be communicated and additional consent obtained where required by law."
+     "x": "Updated Terms will be published with a revised date. Material changes will be communicated and additional consent obtained where required by law."
     }
    ]
   },
@@ -686,7 +633,7 @@ export const TERMS = {
     },
     {
      "t": "p",
-     "x": "Complaints will be handled within applicable legal timelines. Subscription and payment complaints will be acknowledged within 48 hours and addressed within one month. These details must be accurate and monitored."
+     "x": "Complaints will be handled within applicable legal timelines. We will acknowledge complaints within 48 hours and aim to address them within one month."
     }
    ]
   },
@@ -716,7 +663,7 @@ export const PRIVACY = {
     },
     {
      "t": "p",
-     "x": "This Privacy Policy explains how we collect, use, disclose, store, and protect personal information when users visit the Platform, register accounts, create profiles, publish jobs, apply for work, chat, subscribe, or contact us."
+     "x": "This Privacy Policy explains how we collect, use, disclose, store, and protect personal information when users visit the Platform, register accounts, create profiles, publish jobs, apply for work, chat, or contact us."
     },
     {
      "t": "lines",
@@ -806,7 +753,7 @@ export const PRIVACY = {
     {
      "t": "ul",
      "items": [
-      "If you choose to verify your identity, we process the ID type, ID number, and a photograph of the ID document you submit, and the result of the review. We collect only what is needed for the check."
+      "If you choose to verify your identity, you submit a photograph of one government ID (Voter ID, Driving Licence, e-Shram card or PAN). We do not accept Aadhaar and we do not record your ID number. We process the photograph and the result of the review, and we delete the photograph after the retention period in Section 8."
      ]
     },
     {
@@ -831,13 +778,12 @@ export const PRIVACY = {
     },
     {
      "t": "p",
-     "x": "**H. Subscription and payment information**"
+     "x": "**H. Payments**"
     },
     {
      "t": "ul",
      "items": [
-      "For Workers who subscribe: the plan, status, billing period dates, and Razorpay reference identifiers (such as subscription and payment IDs).",
-      "Payments are processed by Razorpay. We do not receive or store your card number, UPI PIN, or bank account details.",
+      "Instant Worker does not currently offer paid plans and does not collect payment details from users.",
       "Instant Worker does not collect, hold, or transfer wages between workers and employers. If this changes, we will update this Policy before introducing such functionality."
      ]
     },
@@ -861,6 +807,16 @@ export const PRIVACY = {
      "items": [
       "Messages, complaints, reports of other users, blocks, feedback, and records necessary to respond and investigate misuse."
      ]
+    },
+    {
+     "t": "p",
+     "x": "**K. Voice search**"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "If you use voice search, your voice is converted to text by the speech recognition service on your device, which on Android is provided by Google. We do not store the recording."
+     ]
     }
    ]
   },
@@ -881,7 +837,6 @@ export const PRIVACY = {
       "Show nearby jobs and workers, and send job notifications by distance and skill.",
       "Enable communication and, where you choose, live-location sharing between workers and employers for accepted work.",
       "Record work started/completed, confirm payments by code, and apply posting limits where codes are pending.",
-      "Operate the optional Subscription: processing and managing plans, giving Premium Workers earlier access, and listing Premium Workers ahead of others.",
       "Show ratings and reviews.",
       "Provide required training videos and record completion.",
       "Perform verification where offered.",
@@ -909,11 +864,11 @@ export const PRIVACY = {
     },
     {
      "t": "p",
-     "x": "**Workers and employers:** Relevant profile information (such as name, photo, skills, experience, wage expectation, rating, and approximate distance), job details, applications, and messages are shared to facilitate recruitment and work arrangements. A phone number is shared only between a worker and employer whose job has been accepted and remains open for contact. Your exact GPS location is not shown to other users except live-location sharing you start for an accepted job. Whether you are a Premium Worker may be visible to employers."
+     "x": "**Workers and employers:** Relevant profile information (such as name, photo, skills, experience, wage expectation, rating, and approximate distance), job details, applications, and messages are shared to facilitate recruitment and work arrangements. A phone number is shared only between a worker and employer whose job has been accepted and remains open for contact. Your exact GPS location is not shown to other users except live-location sharing you start for an accepted job."
     },
     {
      "t": "p",
-     "x": "**Technology providers (processors):** The following types of provider process information on our behalf to deliver their services: hosting, database, media storage, OTP and messaging, push notifications, payments, maps, and translation or text-to-speech. At the date of this Policy these include Render (hosting), MongoDB Atlas (database), Cloudinary (photos, videos, voice messages, ID document images), MSG91 (OTP), Expo and Google Firebase Cloud Messaging (push notifications), Razorpay (Subscription payments), Google Maps (maps), and Google (text-to-speech)."
+     "x": "**Technology providers (processors):** The following types of provider process information on our behalf to deliver their services: hosting, database, media storage, OTP and messaging, push notifications, maps, and translation, text-to-speech or speech recognition. At the date of this Policy these include Render (hosting), MongoDB Atlas (database), Cloudinary (photos, videos, voice messages, ID document images), MSG91 (OTP), Expo and Google Firebase Cloud Messaging (push notifications), Google Maps (maps), and Google (text-to-speech and speech recognition)."
     },
     {
      "t": "p",
@@ -984,7 +939,6 @@ export const PRIVACY = {
       "Messages and media: {messagesRetention}, or until the account is deleted.",
       "Work records, ratings, and payment-confirmation records: {recordsRetention} after the work, for dispute resolution.",
       "ID verification documents: {idRetention} after verification, then deleted.",
-      "Subscription and payment references: as long as required by tax and accounting law.",
       "Security logs: {logsRetention}."
      ]
     },
@@ -994,7 +948,7 @@ export const PRIVACY = {
     },
     {
      "t": "p",
-     "x": "You may request account deletion in the app (Profile / Account) or using the contact details below. Information may need to be retained where legally required or necessary for a lawful claim or security investigation. Deleting your account does not by itself cancel a paid Subscription — cancel it first."
+     "x": "You may request account deletion in the app (Profile / Account) or using the contact details below. Information may need to be retained where legally required or necessary for a lawful claim or security investigation."
     }
    ]
   },
@@ -1069,7 +1023,7 @@ export const PRIVACY = {
    "blocks": [
     {
      "t": "p",
-     "x": "We may send service-related communications concerning accounts, job listings, applications, work, payments confirmations, Subscription status, security, and support — by push notification, in-app notification, SMS, or email."
+     "x": "We may send service-related communications concerning accounts, job listings, applications, work, payment confirmations, security, and support — by push notification, in-app notification, SMS, or email."
     },
     {
      "t": "p",
@@ -1097,7 +1051,7 @@ export const PRIVACY = {
    "blocks": [
     {
      "t": "p",
-     "x": "Our Platform may link to third-party websites or services, including Razorpay's payment page. Those providers operate under their own privacy policies and terms."
+     "x": "Our Platform may link to third-party websites or services. Those providers operate under their own privacy policies and terms."
     },
     {
      "t": "p",
