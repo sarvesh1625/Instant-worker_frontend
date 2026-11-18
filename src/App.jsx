@@ -33,6 +33,8 @@ import DeleteAccount from './pages/DeleteAccount';
 import AdminSkills from './pages/admin/AdminSkills';
 import AdminTraining from './pages/admin/AdminTraining';
 import AccountDeletionInfo from './pages/AccountDeletionInfo';
+import AdminWageGuide from './pages/AdminWageGuide';
+
 
 
 
@@ -151,6 +153,7 @@ export default function App() {
               <Route path="/admin/actions"         element={<AdminActions />} />
               <Route path="/admin/training-progress" element={<AdminTrainingProgress />} />
               <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="/admin/wage-guide" element={<AdminWageGuide />} />
               <Route path="/account-deletion" element={<AccountDeletionInfo />} />
 
             </Routes>

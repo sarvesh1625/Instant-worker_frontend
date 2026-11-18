@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import AppShell from '../components/AppShell';
@@ -24,6 +24,17 @@ export default function PostJob() {
     jobType: 'regular', urgentWithinHours: 2,
   });
   const [coords, setCoords] = useState(null); // { lat, lng }
+  const [guide, setGuide] = useState(null);     // usual pay for this skill and city (a hint only)
+
+  useEffect(() => {
+    if (!form.skill) { setGuide(null); return undefined; }
+    const timer = setTimeout(() => {
+      axios.get('/api/wage-guide', { params: { skill: form.skill, city: form.city } })
+        .then(({ data }) => setGuide(data.guide || null))
+        .catch(() => setGuide(null));
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [form.skill, form.city]);
   const [loading, setLoading] = useState(false);
   const [error, setError]     = useState('');
 
@@ -31,6 +42,16 @@ export default function PostJob() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // A job cannot start in the past (10 minutes of grace). Urgent jobs have no start time.
+    if (form.jobType !== 'urgent' && form.startDate) {
+      const start = new Date(`${form.startDate}T${form.startTime || '00:00'}`);
+      const limit = form.startTime ? Date.now() - 10 * 60 * 1000 : new Date(new Date().setHours(0, 0, 0, 0)).getTime();
+      if (start.getTime() < limit) {
+        setError('That start time has already passed. Please choose a later time.');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    }
     setError(''); setLoading(true);
     try {
       const payload = { ...form };
@@ -48,7 +69,8 @@ export default function PostJob() {
   };
 
   const isUrgent = form.jobType === 'urgent';
-  const today = new Date().toISOString().split('T')[0];
+  const _n = new Date();   // local date (toISOString would give the UTC date, which is yesterday early in the morning in India)
+  const today = `${_n.getFullYear()}-${String(_n.getMonth() + 1).padStart(2, '0')}-${String(_n.getDate()).padStart(2, '0')}`;
 
   return (
     <AppShell>
@@ -192,6 +214,17 @@ export default function PostJob() {
               <p style={{ margin: '6px 0 0', fontSize: 11.5, color: 'var(--text-tertiary)' }}>
                 Fair wages attract better workers. Payment is direct — we take no commission.
               </p>
+              {guide && (() => {
+                const low = Number(form.wage) > 0 && Number(form.wage) < guide.min;
+                return (
+                  <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 10, fontSize: 12.5, lineHeight: 1.5,
+                    background: low ? 'var(--accent-light)' : 'var(--primary-light)', color: low ? '#A16207' : 'var(--primary-dark)', fontWeight: 600 }}>
+                    <i className={`ti ${low ? 'ti-alert-circle' : 'ti-info-circle'}`} style={{ marginRight: 6, verticalAlign: -2 }} aria-hidden="true"></i>
+                    Usual pay for {guide.skill}{guide.city ? ` in ${guide.city}` : ''}: ₹{guide.min} to ₹{guide.max} a day
+                    {low && <div style={{ marginTop: 4 }}>Your wage is below the usual range, so fewer workers may apply.</div>}
+                  </div>
+                );
+              })()}
             </div>
           </div>
 
