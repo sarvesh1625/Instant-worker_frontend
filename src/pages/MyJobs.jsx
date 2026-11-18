@@ -16,6 +16,40 @@ const WORK_STATUS = {
 // Treat undefined/null as 'not_started' — legacy applicants may lack the field
 const getWorkStatus = (a) => a?.workStatus || 'not_started';
 
+// A team leader fills several seats at once (crewSize includes the leader).
+const crewOf = (a) => Math.max(1, Number(a?.crewSize) || 1);
+
+// "Team of N" badge + the people the leader listed. Phones arrive from the server only after acceptance.
+function TeamInfo({ a, wage }) {
+  const n = crewOf(a);
+  const members = Array.isArray(a?.members) ? a.members : [];
+  if (n < 2) return null;
+  return (
+    <div style={{ marginTop: 8 }}>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'var(--purple-bg)', color: 'var(--purple)', borderRadius: 999, padding: '3px 10px', fontSize: 12, fontWeight: 800 }}>
+        <i className="ti ti-users" style={{ fontSize: 14 }} aria-hidden="true"></i>
+        Team of {n}{wage ? ` · ₹${wage * n}` : ''}
+      </span>
+      {members.length > 0 && (
+        <div style={{ marginTop: 8, border: '1px solid var(--border)', borderRadius: 12, padding: '8px 12px', background: '#fff' }}>
+          <p style={{ margin: '0 0 6px', fontSize: 12, fontWeight: 800, color: 'var(--text-secondary)' }}>Team members</p>
+          {members.map((m, i) => (
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}>
+              <i className="ti ti-user" style={{ fontSize: 15, color: 'var(--text-tertiary)' }} aria-hidden="true"></i>
+              <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>{m.name}{m.skill ? ` · ${m.skill}` : ''}</span>
+              {m.phone && (
+                <a href={`tel:${m.phone}`} className="il-btn il-btn-sm" style={{ background: 'var(--primary-light)', color: 'var(--primary-dark)', padding: '5px 9px' }}>
+                  <i className="ti ti-phone" style={{ fontSize: 14 }} aria-hidden="true"></i>
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function MyJobs() {
   const navigate = useNavigate();
   const [jobs, setJobs]               = useState([]);
@@ -268,6 +302,9 @@ export default function MyJobs() {
                         </div>
                       </div>
 
+                      <TeamInfo a={a} wage={job.wage} />
+                      <div style={{ height: 10 }}></div>
+
                       {/* Track button */}
                       {canTrack && (
                         <button onClick={() => toggleTracking(job._id, workerId)} className="il-btn il-btn-block" style={{
@@ -425,6 +462,7 @@ export default function MyJobs() {
                                 Reject
                               </button>
                             </div>
+                            <div style={{ flexBasis: '100%' }}><TeamInfo a={a} wage={job.wage} /></div>
                           </div>
                         ))}
 
