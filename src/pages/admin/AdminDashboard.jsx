@@ -66,10 +66,12 @@ function SignupChart({ data }) {
 function Content() {
   const navigate = useNavigate();
   const [d, setD] = useState(null);
+  const [ps, setPs] = useState(null);   // totals incl. companies (from /api/admin/platform-stats)
   const [err, setErr] = useState('');
 
   useEffect(() => {
     adminAxios.get('/api/admin/ops/overview').then(r => setD(r.data)).catch(e => setErr(e.response?.data?.message || 'Could not load'));
+    adminAxios.get('/api/admin/platform-stats').then(r => setPs(r.data)).catch(() => {});   // optional: the dashboard still works without it
   }, []);
 
   if (err) return <p style={{ color: '#F87171' }}>{err}</p>;
@@ -78,7 +80,10 @@ function Content() {
 
   return (
     <div>
-      <Title title="Dashboard" sub="What needs you today, and what is happening now" />
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
+        <Title title="Dashboard" sub="What needs you today, and what is happening now" />
+        <button onClick={() => navigate('/admin/analytics')} style={{ background: T.accent, color: '#fff', border: 'none', borderRadius: T.radiusSm, padding: '9px 16px', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: T.font }}>Analytics ›</button>
+      </div>
 
       <h3 style={{ color: T.text, fontSize: 14, margin: '0 0 10px' }}>Needs attention</h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,230px),1fr))', gap: 10, marginBottom: 24 }}>
@@ -87,13 +92,16 @@ function Content() {
         <Attn navigate={navigate} label="ID verifications waiting" n={a.verifPending} to="/admin/verifications" />
         <Attn navigate={navigate} label="Open reports" n={a.reportsOpen} to="/admin/reports" />
         <Attn navigate={navigate} label="Account deletion requests" n={a.deletionsPending} to="/admin/deletions" />
+        {ps && <Attn navigate={navigate} hot={ps.verification.overdue > 0} label={ps.verification.overdue > 0 ? `Company checks waiting (${ps.verification.overdue} overdue)` : 'Company checks waiting'} n={ps.verification.pending} to="/admin/companies" />}
         <Attn navigate={navigate} label="Jobs 2+ days old with no applicants" n={a.jobsStale} to="/admin/jobs" />
       </div>
 
       <h3 style={{ color: T.text, fontSize: 14, margin: '0 0 10px' }}>People</h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,170px),1fr))', gap: 12, marginBottom: 24 }}>
+        {ps && <Stat icon="ti-users" color={T.accent} bg={T.accentBg} label="Total users" value={ps.users.total} sub="all roles" />}
         <Stat icon="ti-hammer" color={T.cyan} bg={T.cyanBg} label="Workers" value={u.totalWorkers} />
-        <Stat icon="ti-user-search" color={T.purple} bg={T.purpleBg} label="Posters" value={u.totalPosters} />
+        <Stat icon="ti-user-search" color={T.purple} bg={T.purpleBg} label="Posters" value={ps ? ps.users.posters : u.totalPosters} sub={ps ? 'individuals' : undefined} />
+        {ps && <Stat icon="ti-building" color={T.warning} bg={T.warningBg} label="Companies" value={ps.users.companies} sub={`${ps.verification.approved} verified`} />}
         <Stat icon="ti-circle-check" color={T.success} bg={T.successBg} label="Workers online now" value={u.onlineNow} sub="available + location known" />
         <Stat icon="ti-user-plus" color={T.accent} bg={T.accentBg} label="New today" value={u.newToday} sub={`${u.new7} in 7 days`} />
       </div>

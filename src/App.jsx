@@ -60,6 +60,7 @@ import AdminTrainingProgress from './pages/admin/AdminTrainingProgress';
 import AdminReviews from './pages/admin/AdminReviews';
 import AdminCancellations from './pages/admin/AdminCancellations';
 import AdminCompanies from './pages/admin/AdminCompanies';
+import AdminAnalytics from './pages/admin/AdminAnalytics';
 import SkillCityLanding from './pages/SkillCityLanding';
 
 function PrivateRoute({ children }) {
@@ -139,6 +140,7 @@ export default function App() {
               <Route path="/admin/jobs"          element={<AdminJobs />} />
               <Route path="/admin/verifications" element={<AdminVerifications />} />
               <Route path="/admin/companies"     element={<AdminCompanies />} />
+              <Route path="/admin/analytics"     element={<AdminAnalytics />} />
               <Route path="/admin/skills" element={<AdminSkills />} />
               <Route path="/admin/payments" element={<AdminPayments />} />
               <Route path="/admin/training" element={<AdminTraining />} />

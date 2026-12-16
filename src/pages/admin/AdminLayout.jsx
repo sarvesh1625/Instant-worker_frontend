@@ -31,6 +31,7 @@ adminAxios.interceptors.response.use(
 const NAV_GROUPS = [
   { title: 'Overview', items: [
     { icon: 'ti-layout-dashboard', label: 'Dashboard', path: '/admin/dashboard' },
+    { icon: 'ti-chart-bar',        label: 'Analytics', path: '/admin/analytics' },
   ] },
   { title: 'People', items: [
     { icon: 'ti-users',        label: 'Users',         path: '/admin/users' },
