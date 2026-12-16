@@ -36,6 +36,7 @@ const NAV_GROUPS = [
     { icon: 'ti-users',        label: 'Users',         path: '/admin/users' },
     { icon: 'ti-map-pin',      label: 'Workers',       path: '/admin/workers' },
     { icon: 'ti-shield-check', label: 'Verifications', path: '/admin/verifications' },
+    { icon: 'ti-building',     label: 'Companies',     path: '/admin/companies' },
     { icon: 'ti-lifebuoy',     label: 'Support',       path: '/admin/support' },
     { icon: 'ti-user-x',       label: 'Deletions',     path: '/admin/deletions' },
   ] },
