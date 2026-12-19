@@ -185,7 +185,7 @@ function UsersContent() {
       </div>
 
       <form onSubmit={handleSearch} style={{ display: 'flex', gap: 8, marginTop: 20, marginBottom: 10, flexWrap: 'wrap' }}>
-        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name or phone..."
+        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name, phone or ID (IW...)"
           style={{ ...inputStyle, flex: 1, minWidth: 200 }} />
         <select value={role} onChange={e => setRole(e.target.value)} style={{ ...selectStyle, width: 'auto', minWidth: 130 }}>
           <option value="">All roles</option>
@@ -243,6 +243,7 @@ function UsersContent() {
                   {u.isVerified && <i className="ti ti-shield-check" style={{ fontSize: 14, color: T.success }} aria-hidden="true"></i>}
                 </div>
                 <p style={{ margin: 0, fontSize: 11.5, color: T.textTertiary }}>
+                  {u.iwId && <span style={{ color: '#A5B4FC', fontWeight: 700, marginRight: 6 }}>{u.iwId}</span>}
                   {u.phone}
                   {u.city ? (
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, marginLeft: 6 }}>
@@ -310,6 +311,9 @@ function UsersContent() {
                   </div>
                   <div style={{ flex: 1 }}>
                     <p style={{ margin: 0, fontSize: 16, fontWeight: 800, color: T.text }}>{selectedUser.user.name}</p>
+                    {selectedUser.user.iwId && (
+                      <p style={{ margin: '0 0 2px', fontSize: 12.5, fontWeight: 800, color: '#A5B4FC', letterSpacing: '.02em' }}>ID: {selectedUser.user.iwId}</p>
+                    )}
                     <p style={{ margin: 0, fontSize: 12, color: T.textTertiary }}>
                       {selectedUser.user.phone}
                       {selectedUser.user.city ? ` · ${selectedUser.user.city}${selectedUser.user.area ? `, ${selectedUser.user.area}` : ''}` : ''}
