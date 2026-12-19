@@ -33,7 +33,7 @@ import DeleteAccount from './pages/DeleteAccount';
 import AdminSkills from './pages/admin/AdminSkills';
 import AdminTraining from './pages/admin/AdminTraining';
 import AccountDeletionInfo from './pages/AccountDeletionInfo';
-import AdminWageGuide from './pages/AdminWageGuide';
+import AdminWageGuide from './pages/admin/AdminWageGuide';
 
 
 

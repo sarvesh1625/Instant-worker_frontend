@@ -44,6 +44,7 @@ const NAV_GROUPS = [
   { title: 'Work', items: [
     { icon: 'ti-briefcase', label: 'Jobs',              path: '/admin/jobs' },
     { icon: 'ti-tools',     label: 'Skills',            path: '/admin/skills' },
+    { icon: 'ti-currency-rupee', label: 'Wage guide',    path: '/admin/wage-guide' },
     { icon: 'ti-video',     label: 'Training videos',   path: '/admin/training' },
     { icon: 'ti-school',    label: 'Training progress', path: '/admin/training-progress' },
   ] },
