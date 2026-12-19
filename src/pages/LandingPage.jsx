@@ -3,6 +3,9 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext';
 import '../styles/theme.css';
 
+// Google Play listing of the Android app
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=in.instantworker.app';
+
 const SUPPORT = {
   email:    'support247instantworker@gmail.com',
   phone:    '+91 80195 51211',
@@ -218,6 +221,11 @@ export default function LandingPage() {
                 {t('heroBtnHire')}
               </button>
             </div>
+            <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" className="il-btn il-btn-outline"
+              style={{ marginTop: 14, borderRadius: 999, padding: '12px 24px', fontSize: 14.5, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+              <i className="ti ti-brand-google-play" style={{ fontSize: 20 }} aria-hidden="true"></i>
+              Get the app on Google Play
+            </a>
 
             <div style={{ display: 'flex', gap: 26, marginTop: 36, flexWrap: 'wrap' }}>
               {[
@@ -582,6 +590,12 @@ export default function LandingPage() {
             {t('joinInstantWorker')}
             <i className="ti ti-arrow-right" style={{ fontSize: 19 }} aria-hidden="true"></i>
           </button>
+          <div style={{ marginTop: 16 }}>
+            <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#fff', fontSize: 14.5, fontWeight: 700, textDecoration: 'underline' }}>
+              <i className="ti ti-brand-google-play" style={{ fontSize: 18, marginRight: 6, verticalAlign: 'middle' }} aria-hidden="true"></i>
+              Or get the Android app on Google Play
+            </a>
+          </div>
         </div>
       </section>
 
@@ -632,6 +646,9 @@ export default function LandingPage() {
                 </a>
                 <a href={`mailto:${SUPPORT.email}`} style={{ color: 'rgba(255,255,255,.7)', fontSize: 13.5, textDecoration: 'none', wordBreak: 'break-all' }}>
                   {SUPPORT.email}
+                </a>
+                <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#34D399', fontSize: 13.5, fontWeight: 700, textDecoration: 'none' }}>
+                  Get the app on Google Play
                 </a>
                 <span style={{ color: 'rgba(255,255,255,.5)', fontSize: 13 }}>{SUPPORT.city}, India</span>
               </div>
